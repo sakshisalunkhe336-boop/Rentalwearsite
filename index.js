@@ -9,7 +9,8 @@ const feedbackRoutes = require("./routes/feedbackRoutes");
 
 // middlewares
 app.use(express.json());
-app.use(cors());
+app.use(cors({origin: true, credentials: true }));
+app.options('*',cors({origin: true, credentials: true}));
 
 // routes
 app.use("/api/users", userRoutes);
